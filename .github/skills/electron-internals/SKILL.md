@@ -117,16 +117,13 @@ menuBridge.on("menu-event", (event: ForwardedMenuEvent) => {
 lichtblick://open?url=https://example.com/recording.mcap
 ```
 
-- **OS protocol registration** uses the legacy `foxglove` scheme:
-  `app.setAsDefaultProtocolClient("foxglove")` (`packages/suite-desktop/src/main/index.ts`)
+- **OS protocol registration** uses the `lichtblick` scheme:
+  `app.setAsDefaultProtocolClient("lichtblick")` (`packages/suite-desktop/src/main/index.ts`)
 - **Handled deep-link URLs** use the `lichtblick://` scheme — the `open-url` handler and
   second-instance argv filter both match `arg.startsWith("lichtblick://")`
 - Recognized links include `lichtblick://open?...` and `lichtblick://signin-complete`
 - Second-instance handler re-emits `open-url` and forwards to the existing window
 - Parsed in renderer to open the appropriate data source
-
-> ⚠️ The protocol-client registration argument (`"foxglove"`) differs from the URL scheme the app
-> actually parses (`lichtblick://`). Do not assume they are the same string.
 
 ## Build & Packaging
 
